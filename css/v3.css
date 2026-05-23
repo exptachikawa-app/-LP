@@ -1908,9 +1908,18 @@ blockquote {
 
 .v3-download {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 260px));
     gap: 1.5rem;
     margin-bottom: 3rem;
+    justify-content: center;   /* ← 中央寄せの肝 */
+}
+
+@media (max-width: 960px) {
+    .v3-download { grid-template-columns: repeat(2, minmax(0, 260px)); }
+}
+
+@media (max-width: 480px) {
+    .v3-download { grid-template-columns: minmax(0, 320px); }
 }
 
 .v3-download__card {
