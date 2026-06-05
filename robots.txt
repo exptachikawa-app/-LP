@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://exptachikawa-app.github.io/-LP/sitemap.xml
