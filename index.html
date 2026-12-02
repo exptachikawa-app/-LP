@@ -1195,6 +1195,12 @@ document.addEventListener('DOMContentLoaded', function() {
                         <strong>exptachikawa@gmail.com</strong>
                     </a>
                 </div>
+
+                <a href="https://exp.or.jp/contact/?utm_source=sentaku-lp&utm_medium=referral&utm_campaign=sentaku-lp-contact" class="v3-contact__form" target="_blank" rel="noopener noreferrer">
+                    <span class="v3-contact__form-label">WEB FORM</span>
+                    <span class="v3-contact__form-text">フォームで問い合わせる</span>
+                </a>
+                <p class="v3-contact__form-note">EXP立川共通のお問い合わせフォームが開きます。「お問い合わせの対象」で「就労選択支援について」をお選びください。</p>
             </div>
             
             <div class="v3-contact__info">
@@ -1317,6 +1323,11 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('a[href^="mailto:"]').forEach(function(link) {
         link.addEventListener('click', function() {
             gtag('event', 'email_click', {'event_category': 'メール','event_label': this.getAttribute('href').replace('mailto:', ''),'value': 1});
+        });
+    });
+    document.querySelectorAll('a.v3-contact__form').forEach(function(link) {
+        link.addEventListener('click', function() {
+            gtag('event', 'form_link_click', {'event_category': 'お問い合わせ','event_label': 'フォームリンク','value': 1});
         });
     });
     document.querySelectorAll('a[href="#contact"]').forEach(function(link) {
