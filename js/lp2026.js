@@ -241,3 +241,65 @@
           });
         }, { passive: true });
       })();
+
+      (function () {
+        /* ==========================================================
+           「はじめての相談」モーションコミック動画（2026-12-10追加）：
+           自動再生はせず、クリックで初めて動画ファイルを読み込んで再生する
+           （ネイティブコントロール表示）。MP4は faststart 化済み。
+           再生開始時に GA4 へ video_view（event_category: モーションコミック /
+           event_label: hajimete / value: 1）を送る（YouTube埋め込みと同方式）。
+           読み込みに失敗した場合はポスター表示へ戻し、再生ボタンから
+           やり直せるようにする。
+           ========================================================== */
+        var hajimeteBtn = document.getElementById("hajimetePlay");
+        var hajimeteBox = document.getElementById("hajimeteBox");
+        if (hajimeteBtn && hajimeteBox) {
+          var hajimeteFacade = hajimeteBox.innerHTML;
+          var setupHajimete = function (btn) {
+            btn.addEventListener("click", function () {
+              var v = document.createElement("video");
+              v.src = "images/hajimete-motion.mp4";
+              v.poster = "images/hajimete-poster.jpg";
+              v.controls = true;
+              v.playsInline = true;
+              v.setAttribute("preload", "auto");
+              v.setAttribute("aria-label", "まんがでわかる就労選択支援 はじめての相談（モーションコミック）");
+              var tracked = false;
+              v.addEventListener("play", function () {
+                if (tracked) return;
+                tracked = true;
+                if (typeof gtag === "function") {
+                  gtag("event", "video_view", { event_category: "モーションコミック", event_label: "hajimete", value: 1 });
+                }
+              });
+              v.addEventListener("error", function () {
+                hajimeteBox.innerHTML = hajimeteFacade;
+                var retry = document.getElementById("hajimetePlay");
+                if (retry) setupHajimete(retry);
+              }, { once: true });
+              hajimeteBox.innerHTML = "";
+              hajimeteBox.appendChild(v);
+              var p = v.play();
+              if (p && typeof p.catch === "function") p.catch(function () {});
+            });
+          };
+          setupHajimete(hajimeteBtn);
+        }
+
+        /* 流れのコマ（レイヤーモーション、2026-12-10追加）：画面に入ったら
+           背景→キャラ→吹き出しの順に現れる。reduced-motion の場合は
+           .armed を付けず、完成画（静止画）のままにする
+           （JS無効時も完成画が表示される） */
+        var stages = document.querySelectorAll(".panel-stage");
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (stages.length && !reduceMotion && "IntersectionObserver" in window) {
+          stages.forEach(function (st) { st.classList.add("armed"); });
+          var pio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { e.target.classList.add("play"); pio.unobserve(e.target); }
+            });
+          }, { threshold: 0.15 });
+          stages.forEach(function (st) { pio.observe(st); });
+        }
+      })();

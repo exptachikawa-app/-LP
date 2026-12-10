@@ -559,3 +559,34 @@
       .dl-grid { }
       @media (min-width: 760px) { .dl-grid { grid-template-columns: repeat(2, 1fr); } }
       .dl-card .dl-cover { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); margin-bottom: 8px; }
+
+      /* ===== 本番追加（2026-12-10）：はじめての相談（モーションコミック動画） ===== */
+      .movie-panel { background: var(--sand); border: 1px solid var(--line); border-radius: 14px; padding: 38px 18px 30px; box-shadow: var(--shadow-sm); }
+      @media (min-width: 760px) { .movie-panel { padding: 46px 30px 36px; } }
+      .movie-frame { margin: 0 auto; max-width: 400px; }
+      .movie-box { position: relative; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid var(--line-strong); box-shadow: var(--shadow); }
+      .movie-box video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
+      .movie-facade { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: none; background: none; cursor: pointer; display: block; font-family: inherit; }
+      .movie-facade img { width: 100%; height: 100%; object-fit: cover; }
+      .movie-facade .movie-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; filter: drop-shadow(0 6px 18px rgba(45, 42, 37, 0.35)); transition: transform 0.15s ease; }
+      .movie-facade:hover .movie-play { transform: translate(-50%, -50%) scale(1.07); }
+      .movie-facade-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 14px 12px; color: #fff; font-size: 0.84rem; font-weight: 700; text-align: left; background: linear-gradient(transparent, rgba(23, 40, 54, 0.66)); }
+      .movie-note { margin: 14px 0 0; font-size: 0.85rem; color: var(--ink-soft); text-align: center; }
+      .movie-after { margin: 26px auto 0; max-width: 34em; text-align: center; font-size: 0.93rem; color: var(--ink-soft); }
+      .movie-after a { font-weight: 700; }
+
+      /* ===== 本番追加（2026-12-10）：流れステップのコマ（レイヤーモーション） ===== */
+      .panel-stage { position: relative; margin: 14px 0 0; width: min(280px, 100%); }
+      .panel-stage .panel-fallback { width: 100%; height: auto; border-radius: 3px; background: #fff; }
+      .panel-stage .pl-layer { display: none; }
+      /* フォールバック（完成画）は常時表示したまま土台にする。レイヤーはその上に重なって現れるため、
+         アニメーションが発火しない環境でもコマが空白にならない */
+      .panel-stage.armed .pl-layer { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+      .panel-stage.armed.play .pl-layer { animation: layer-in 0.5s ease forwards; animation-delay: calc(var(--li, 0) * 240ms); }
+      .panel-stage.armed.play .pl-layer.is-bubble { animation-name: bubble-in; animation-duration: 0.45s; }
+      @keyframes layer-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+      @keyframes bubble-in { 0% { opacity: 0; transform: scale(0.94) translateY(-3px); } 55% { opacity: 1; transform: scale(1.015) translateY(0); } 100% { opacity: 1; transform: scale(1); } }
+      @media (min-width: 760px) {
+        .tstep.has-panel { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 6px 30px; align-items: start; }
+        .tstep.has-panel .panel-stage { margin-top: 2px; width: 260px; }
+      }
